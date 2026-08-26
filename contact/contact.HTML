@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+
+    <link rel="stylesheet" href="contact.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../home page/IT.css" />
+</head>
+<body class="theme-blue">
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span>📞 Emergency: 123</span>
+          <span>📧 info@medicare-plus.com</span>
+          <span>🕐 Sat–Thu: 8 AM – 10 PM</span>
+        </div>
+        <div class="topbar-right">
+          <div id="theme-switcher">
+            <label>Theme:</label>
+            <div class="theme-dot active" data-theme="blue"   title="Blue"></div>
+            <div class="theme-dot"        data-theme="green"  title="Green"></div>
+            <div class="theme-dot"        data-theme="dark"   title="Dark"></div>
+            <div class="theme-dot"        data-theme="purple" title="Purple"></div>
+          </div>
+          <a href="../blog/blog.html">Blog</a>
+          <a href="../careers/careers.html">Careers</a>
+          <a href="../faq/faq.html">FAQ</a>
+          <a href="../contact/contact.HTML">Contact Us</a>
+          <a href="../emergency/emergency.html">Emergency</a>
+          <a href="../Chat with a Representative/Chat.html">Chat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="../home page/home.html">
+        <div class="logo-icon">🏥</div>
+        <div>
+          <span class="logo-name">MediCare Plus</span>
+          <span class="logo-sub">Your Health, Our Priority</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="../home page/home.html">Home</a>
+        <a href="../find doc page/doc.html">Find a Doctor</a>
+        <a href="../Appointment/appointment.html">Book Appointment</a>
+        <a href="../telemedicine/telemedicine.html">Telemedicine</a>
+        <a href="../lab-tests/lab-tests.html">Lab Tests</a>
+        <a href="../Services/Services.html">Services</a>
+        <a href="../blog/blog.html">Blog</a>
+        <a href="../register/register.html">Register</a>
+        <a href="../records/records.html">Records</a>
+      </div>
+      <div class="nav-actions">
+        <span id="welcomeUser" style="color:white; display:none;"></span>
+        <a id="loginBtn" class="btn btn-ghost" href="../login page/login.html">Login</a>
+        <a id="registerBtn" class="btn btn-accent" href="../register/register.html">Register</a>
+        <button id="logoutBtn" class="btn btn-accent" style="display:none;">Logout</button>
+      </div>
+      <button id="menu-toggle" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div id="nav-mobile">
+      <a href="../home page/home.html">🏠 Home</a>
+      <a href="../find doc page/doc.html">🔍 Find a Doctor</a>
+      <a href="../Appointment/appointment.html">📅 Book Appointment</a>
+      <a href="../telemedicine/telemedicine.html">💻 Telemedicine</a>
+      <a href="../lab-tests/lab-tests.html">🧪 Lab Tests</a>
+      <a href="../Services/Services.html">🏥 Services</a>
+      <a href="../blog/blog.html">📰 Blog</a>
+      <a href="../contact/contact.HTML">📞 Contact Us</a>
+      <a href="../login page/login.html">🔐 Login</a>
+      <a href="../register/register.html">📝 Register</a>
+    </div>
+  </nav>
+
+
+<!-- PAGE -->
+<section class="page">
+    <div class="container">
+
+        <h1>Contact Us</h1>
+        <p class="subtitle">We’re here to help you 24/7</p>
+
+        <div class="contact-wrapper">
+
+            <!-- FORM -->
+            <form id="contactForm" class="contact-form">
+                <input type="text" id="name" placeholder="Your Name" required>
+                <input type="email" id="email" placeholder="Your Email" required>
+                <input type="text" id="subject" placeholder="Subject" required>
+                <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+
+                <button type="submit">Send Message</button>
+                <p id="status"></p>
+            </form>
+
+            <!-- INFO -->
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+
+                <p>📞 Phone: 123456789</p>
+                <p>📧 Email: info@medicare.com</p>
+                <p>📍 Location: Cairo, Egypt</p>
+
+                <div class="map">
+                    <p>Map Placeholder</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<script src="contact.JS"></script>
+  <!-- Navbar JS (theme, mobile menu, login state) -->
+  <script>
+  (function() {
+    // Theme
+    const THEME_KEY = 'medicare-theme';
+    const THEMES = ['blue','green','dark','purple'];
+    function applyTheme(t) {
+      document.body.classList.remove(...THEMES.map(x => 'theme-' + x));
+      document.body.classList.add('theme-' + t);
+      document.querySelectorAll('.theme-dot').forEach(d => d.classList.toggle('active', d.dataset.theme === t));
+      localStorage.setItem(THEME_KEY, t);
+    }
+    document.querySelectorAll('.theme-dot').forEach(d => d.addEventListener('click', () => applyTheme(d.dataset.theme)));
+    applyTheme(localStorage.getItem(THEME_KEY) || 'blue');
+
+    // Mobile menu
+    const toggle = document.getElementById('menu-toggle');
+    const mob = document.getElementById('nav-mobile');
+    if (toggle && mob) {
+      toggle.addEventListener('click', () => { const o = mob.classList.toggle('open'); toggle.classList.toggle('open', o); document.body.style.overflow = o ? 'hidden' : ''; });
+      document.addEventListener('click', e => { if (!e.target.closest('#navbar') && mob.classList.contains('open')) { mob.classList.remove('open'); toggle.classList.remove('open'); document.body.style.overflow = ''; } });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') { mob.classList.remove('open'); toggle.classList.remove('open'); document.body.style.overflow = ''; } });
+      mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mob.classList.remove('open'); toggle.classList.remove('open'); document.body.style.overflow = ''; }));
+    }
+
+    // Navbar scroll shrink
+    const navbar = document.getElementById('navbar');
+    if (navbar) window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+    // Login state
+    const cu = localStorage.getItem('currentUser');
+    const wu = document.getElementById('welcomeUser');
+    const lb = document.getElementById('loginBtn');
+    const rb = document.getElementById('registerBtn');
+    const lo = document.getElementById('logoutBtn');
+    if (cu) {
+      if (wu) { wu.style.display = 'inline'; wu.textContent = '👋 Hello, ' + cu; }
+      if (lb) lb.style.display = 'none';
+      if (rb) rb.style.display = 'none';
+      if (lo) lo.style.display = 'inline-block';
+    }
+    if (lo) lo.addEventListener('click', () => { localStorage.removeItem('currentUser'); window.location.href = '../login page/login.html'; });
+  })();
+  </script>
+</body>
+</html>

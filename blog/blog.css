@@ -1,0 +1,160 @@
+/* ============================================================
+   blog.css — Blog Page
+   Theme fix: replaced ALL hardcoded purple colors with
+   CSS variables. Supports Blue / Green / Dark / Purple.
+============================================================ */
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── Navbar — was gradient(#6a0dad, #9b59b6) ── */
+#navbar, .navbar {
+  position: sticky; top: 0; z-index: 1000;
+  background: var(--nav-bg);        /* FIX: theme-aware */
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* Shrink animation on scroll */
+#navbar.scrolled .logo-icon     { width: 36px; height: 36px; font-size: 18px; }
+#navbar.scrolled .logo-name     { font-size: 1.05rem; }
+#navbar.scrolled .logo-sub      { opacity: 0; max-height: 0; overflow: hidden; }
+
+.nav-inner {
+  max-width: 1200px; margin: auto; height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px;
+}
+
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+
+.logo-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              width 0.3s, height 0.3s, font-size 0.3s;
+}
+
+.logo:hover .logo-icon { transform: rotate(15deg) scale(1.12); }
+.logo-name { font-size: 1.25rem; font-weight: 900; color: #fff; display: block; }
+.logo-sub  { font-size: 10.5px; color: rgba(255,255,255,.65); display: block; transition: opacity 0.3s; }
+
+.nav-links { list-style: none; display: flex; gap: 20px; align-items: center; }
+
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.nav-links a:hover { background: rgba(255,255,255,0.2); }
+
+/* Theme switcher */
+#theme-switcher { display: flex; align-items: center; gap: 8px; }
+#theme-switcher label { color: white; font-size: 13px; }
+
+.theme-dot {
+  width: 16px; height: 16px; border-radius: 50%;
+  cursor: pointer; border: 2px solid white;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.theme-dot[data-theme="blue"]   { background: #1a6fc4; }
+.theme-dot[data-theme="green"]  { background: #2e7d32; }
+.theme-dot[data-theme="dark"]   { background: #243547; }
+.theme-dot[data-theme="purple"] { background: #6a1b9a; }
+.theme-dot:hover  { transform: scale(1.3); }
+.theme-dot.active { transform: scale(1.4); box-shadow: 0 0 10px white; }
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--bg);
+}
+
+.header h1 {
+  font-size: 40px;
+  color: var(--primary);            /* FIX: was hardcoded #6a0dad */
+  margin-bottom: 10px;
+}
+
+.header p { color: var(--text-secondary); }
+
+/* ── Blog Grid ── */
+.blog-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* Blog card */
+.blog-card {
+  background: var(--card);          /* FIX: was hardcoded white */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.blog-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+/* Image */
+.blog-card img {
+  width: 100%; height: 180px;
+  object-fit: cover; display: block;
+}
+
+/* Content */
+.blog-content { padding: 15px; }
+
+.blog-content h3 {
+  color: var(--primary);            /* FIX: was hardcoded #6a0dad */
+  margin-bottom: 10px;
+}
+
+.blog-content p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* Read more button */
+.read-btn {
+  padding: 10px 18px;
+  border: none;
+  background: var(--primary);       /* FIX: was hardcoded #6a0dad */
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.read-btn:hover {
+  background: var(--primary-dark);  /* FIX: was hardcoded #9b59b6 */
+  transform: translateY(-2px);
+}

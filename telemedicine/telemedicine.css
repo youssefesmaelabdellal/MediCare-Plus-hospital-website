@@ -1,0 +1,210 @@
+/* ============================================================
+   telemedicine.css — Telemedicine Page
+   Theme fix: replaced ALL hardcoded purple colors with
+   CSS variables from IT.css (--primary, --nav-bg, --bg, etc.)
+   Supports: Blue / Green / Dark / Purple themes
+============================================================ */
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cairo', sans-serif;
+}
+
+/* ── Body — uses IT.css theme variables ── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ── Navbar — was hardcoded purple, now theme-aware ── */
+#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--nav-bg);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: auto;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ffffff, #dcdcdc);
+  box-shadow: 5px 5px 12px rgba(0,0,0,0.2), -3px -3px 8px rgba(255,255,255,0.6);
+  transition: transform 0.3s;
+}
+
+.logo:hover .logo-icon { transform: rotate(10deg) scale(1.1); }
+.logo-name { color: #fff; font-weight: bold; font-size: 18px; display: block; }
+.logo-sub  { color: rgba(255,255,255,0.7); font-size: 11px; display: block; }
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition: background 0.3s;
+}
+
+.nav-links a:hover {
+  background: rgba(255,255,255,0.15);
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.3), inset -2px -2px 5px rgba(255,255,255,0.2);
+}
+
+/* Active link — theme-aware */
+.nav-links a.active {
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+/* Theme switcher dots */
+#theme-switcher { display: flex; align-items: center; gap: 8px; }
+#theme-switcher label { color: white; font-size: 13px; }
+
+.theme-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid white;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.theme-dot[data-theme="blue"]   { background: #1a6fc4; }
+.theme-dot[data-theme="green"]  { background: #2e7d32; }
+.theme-dot[data-theme="dark"]   { background: #243547; }
+.theme-dot[data-theme="purple"] { background: #6a1b9a; }
+.theme-dot:hover  { transform: scale(1.3); }
+.theme-dot.active { transform: scale(1.4); box-shadow: 0 0 10px white; }
+
+/* ── Page Header — was hardcoded #f5f6fa & #6a0dad ── */
+.header {
+  text-align: center;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.header h1 {
+  font-size: 36px;
+  color: var(--primary);            /* FIX: was hardcoded #6a0dad */
+}
+
+.header p {
+  color: var(--text-secondary);     /* FIX: was hardcoded gray */
+  margin-top: 10px;
+}
+
+/* ── Video Section ── */
+.video-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  padding: 40px;
+  background: var(--bg);
+}
+
+.video-box {
+  width: 420px;
+  height: 260px;
+  background: #000;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.video-box i { font-size: 45px; margin-bottom: 10px; }
+
+/* Start Call button — theme-aware */
+#startCallBtn {
+  padding: 12px 28px;
+  background: var(--primary);        /* FIX: was gradient #6a0dad → #9b59b6 */
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+#startCallBtn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+/* ── Info Cards Section ── */
+.info-section {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px;
+  background: var(--card);           /* FIX: was hardcoded white */
+}
+
+.info-card {
+  background: var(--bg);             /* FIX: was hardcoded #f5f6fa */
+  padding: 20px;
+  border-radius: 14px;
+  width: 230px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: transform 0.3s;
+}
+
+.info-card:hover { transform: translateY(-5px); }
+
+.info-card i {
+  font-size: 30px;
+  color: var(--primary);             /* FIX: was hardcoded #6a0dad */
+  margin-bottom: 10px;
+}
+
+.info-card h3 {
+  margin-bottom: 10px;
+  color: var(--primary);             /* FIX: was hardcoded #6a0dad */
+}
+
+.info-card p { color: var(--text-secondary); }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .video-box { width: 100%; height: 220px; }
+  .info-section { flex-direction: column; align-items: center; }
+}

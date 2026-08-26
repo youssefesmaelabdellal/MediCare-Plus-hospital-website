@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insurance Information</title>
+  <link rel="stylesheet" href="../home page/IT.css" />
+  <link rel="stylesheet" href="insurance.css" />
+</head>
+<body class="theme-blue">
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="../home page/home.html"><div class="logo-icon">🏥</div><div><span class="logo-name">MediCare Plus</span><span class="logo-sub">Your Health, Our Priority</span></div></a>
+      <div class="nav-links">
+        <a href="Payment.html">Payment</a>
+        <a href="insurance.html" class="active">Insurance</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container insurance-page">
+    <h1>Accepted Insurance Providers</h1>
+    <p>Select your provider before finishing payment.</p>
+    <div class="providers" id="providers"></div>
+  </main>
+  <script src="insurance.js"></script>
+  <script>
+    (function(){
+      var t=localStorage.getItem('medicare-theme')||'blue';
+      var themes=['blue','green','dark','purple'];
+      themes.forEach(function(x){document.body.classList.remove('theme-'+x);});
+      document.body.classList.add('theme-'+t);
+    })();
+  </script>
+</body>
+</html>

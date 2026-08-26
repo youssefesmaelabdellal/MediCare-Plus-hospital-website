@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — MediCare Plus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="faq.css" />
+  <link rel="stylesheet" href="../home page/IT.css" />
+</head>
+<body class="theme-blue">
+
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span>📞 Emergency: 123</span>
+          <span>📧 info@medicare-plus.com</span>
+          <span>🕐 Sat–Thu: 8 AM – 10 PM</span>
+        </div>
+        <div class="topbar-right">
+          <div id="theme-switcher">
+            <label>Theme:</label>
+            <div class="theme-dot active" data-theme="blue"   title="Blue"></div>
+            <div class="theme-dot"        data-theme="green"  title="Green"></div>
+            <div class="theme-dot"        data-theme="dark"   title="Dark"></div>
+            <div class="theme-dot"        data-theme="purple" title="Purple"></div>
+          </div>
+          <a href="../blog/blog.html">Blog</a>
+          <a href="../careers/careers.html">Careers</a>
+          <a href="faq.html" class="active-top">FAQ</a>
+          <a href="../contact/contact.HTML">Contact Us</a>
+          <a href="../emergency/emergency.html">Emergency</a>
+          <a href="../Chat with a Representative/Chat.html">Chat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="../home page/home.html">
+        <div class="logo-icon">🏥</div>
+        <div>
+          <span class="logo-name">MediCare Plus</span>
+          <span class="logo-sub">Your Health, Our Priority</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="../home page/home.html">Home</a>
+        <a href="../find doc page/doc.html">Find a Doctor</a>
+        <a href="../Appointment/appointment.html">Book Appointment</a>
+        <a href="../telemedicine/telemedicine.html">Telemedicine</a>
+        <a href="../lab-tests/lab-tests.html">Lab Tests</a>
+        <a href="../Services/Services.html">Services</a>
+        <a href="../blog/blog.html">Blog</a>
+        <a href="../register/register.html">Register</a>
+        <a href="../records/records.html">Records</a>
+      </div>
+      <div class="nav-actions">
+        <span id="welcomeUser" style="color:white; display:none;"></span>
+        <a id="loginBtn" class="btn btn-ghost" href="../login page/login.html">Login</a>
+        <a id="registerBtn" class="btn btn-accent" href="../register/register.html">Register</a>
+        <button id="logoutBtn" class="btn btn-accent" style="display:none;">Logout</button>
+      </div>
+      <button id="menu-toggle" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div id="nav-mobile">
+      <a href="../home page/home.html">🏠 Home</a>
+      <a href="../find doc page/doc.html">🔍 Find a Doctor</a>
+      <a href="../Appointment/appointment.html">📅 Book Appointment</a>
+      <a href="../telemedicine/telemedicine.html">💻 Telemedicine</a>
+      <a href="../lab-tests/lab-tests.html">🧪 Lab Tests</a>
+      <a href="../Services/Services.html">🏥 Services</a>
+      <a href="../blog/blog.html">📰 Blog</a>
+      <a href="../contact/contact.HTML">📞 Contact Us</a>
+      <a href="../login page/login.html">🔐 Login</a>
+      <a href="../register/register.html">📝 Register</a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-badge">❓ Help Center</div>
+      <h1>Frequently Asked <span class="highlight">Questions</span></h1>
+      <p>Everything you need to know about our services, appointments, and more.</p>
+      <!-- Search Box -->
+      <div class="faq-search-wrap">
+        <input type="text" id="faq-search" placeholder="🔍 Search questions..." />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ CONTENT -->
+  <section class="section">
+    <div class="container faq-layout">
+
+      <!-- Category Sidebar -->
+      <aside class="faq-sidebar">
+        <h3>Categories</h3>
+        <ul id="faq-categories">
+          <li class="cat-item active" data-cat="all">🏥 All Questions <span class="cat-count" id="count-all"></span></li>
+          <li class="cat-item" data-cat="appointments">📅 Appointments <span class="cat-count" id="count-appointments"></span></li>
+          <li class="cat-item" data-cat="billing">💳 Billing & Insurance <span class="cat-count" id="count-billing"></span></li>
+          <li class="cat-item" data-cat="telemedicine">💻 Telemedicine <span class="cat-count" id="count-telemedicine"></span></li>
+          <li class="cat-item" data-cat="records">📋 Medical Records <span class="cat-count" id="count-records"></span></li>
+          <li class="cat-item" data-cat="emergency">🚨 Emergency <span class="cat-count" id="count-emergency"></span></li>
+          <li class="cat-item" data-cat="general">ℹ️ General <span class="cat-count" id="count-general"></span></li>
+        </ul>
+      </aside>
+
+      <!-- FAQ Accordion -->
+      <div class="faq-main">
+        <div id="faq-list">
+
+          <!-- Appointments -->
+          <div class="faq-item" data-cat="appointments">
+            <button class="faq-q">How do I book an appointment? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>You can book an appointment through our website by visiting the <a href="../Appointment/appointment.html">Book Appointment</a> page, selecting your preferred doctor, specialty, date, and time slot. You can also call us directly at 123 during working hours.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="appointments">
+            <button class="faq-q">Can I cancel or reschedule my appointment? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Yes. Please cancel or reschedule at least 24 hours in advance to avoid a cancellation fee. You can manage your appointments from your patient portal or by contacting our reception team.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="appointments">
+            <button class="faq-q">How early should I arrive for my appointment? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>We recommend arriving 15 minutes before your scheduled appointment. This gives you time to complete any required paperwork and ensures your appointment starts on time.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="appointments">
+            <button class="faq-q">What documents do I need to bring? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Please bring your national ID or passport, your insurance card (if applicable), a list of current medications, and any previous relevant medical reports. First-time patients should arrive 20 minutes early to complete registration.</p></div>
+          </div>
+
+          <!-- Billing -->
+          <div class="faq-item" data-cat="billing">
+            <button class="faq-q">What insurance plans do you accept? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>We accept most major Egyptian insurance providers including Allianz, AXA, Bupa, MetLife, and national health insurance. Please contact our billing department to confirm your specific plan coverage before your visit.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="billing">
+            <button class="faq-q">Can I pay online? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Yes! We accept online payments via credit/debit cards, Fawry, Vodafone Cash, and bank transfers through our <a href="../Payment/Payment.html">Payment portal</a>. You can settle invoices, pay co-pays, and manage billing online.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="billing">
+            <button class="faq-q">What if I can't afford treatment? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>MediCare Plus offers flexible payment plans and a financial assistance program for eligible patients. Please speak with our patient services team to discuss your options confidentially.</p></div>
+          </div>
+
+          <!-- Telemedicine -->
+          <div class="faq-item" data-cat="telemedicine">
+            <button class="faq-q">What is telemedicine and how does it work? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Telemedicine lets you consult with our doctors via secure video or audio call from anywhere. You book a telemedicine appointment, receive a link before your session, and connect with your doctor at the scheduled time from your phone or computer.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="telemedicine">
+            <button class="faq-q">Which conditions can be treated via telemedicine? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Telemedicine is suitable for follow-up visits, prescription renewals, mental health consultations, chronic disease management, minor illnesses (cold, flu, rash), and medical advice. Emergency conditions, physical examinations, and procedures require an in-person visit.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="telemedicine">
+            <button class="faq-q">Is my telemedicine session private and secure? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Absolutely. All telemedicine sessions are conducted over end-to-end encrypted connections. Your data is protected under our strict privacy policy and fully compliant with Egyptian healthcare data regulations.</p></div>
+          </div>
+
+          <!-- Records -->
+          <div class="faq-item" data-cat="records">
+            <button class="faq-q">How can I access my medical records? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Log in to your patient account and navigate to the <a href="../records/records.html">Records</a> section. You'll find your visit history, lab results, prescriptions, and radiology reports. You can download or print them at any time.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="records">
+            <button class="faq-q">How long are my records kept? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>In accordance with Egyptian law, we retain adult patient records for a minimum of 10 years from the last visit. Pediatric records are kept until the patient reaches age 28 or for 10 years, whichever is longer.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="records">
+            <button class="faq-q">Can I share my records with another hospital? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Yes. You can request a records transfer or download your records as a PDF from your portal and share them with any healthcare provider. You are the owner of your medical data.</p></div>
+          </div>
+
+          <!-- Emergency -->
+          <div class="faq-item" data-cat="emergency">
+            <button class="faq-q">What should I do in a medical emergency? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Call <strong>123</strong> immediately for our 24/7 emergency line. Alternatively, visit our <a href="../emergency/emergency.html">Emergency page</a> to report your emergency and receive real-time guidance. Do not drive yourself to the hospital if you are in serious distress.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="emergency">
+            <button class="faq-q">Is the emergency department open 24/7? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Yes. Our Emergency Department operates 24 hours a day, 7 days a week, 365 days a year. We are fully staffed with board-certified emergency physicians and trauma nurses at all times.</p></div>
+          </div>
+
+          <!-- General -->
+          <div class="faq-item" data-cat="general">
+            <button class="faq-q">Where is MediCare Plus located? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Our main facility is located in Cairo, Egypt. We also have satellite clinics across Greater Cairo. For the exact address and directions, please visit our <a href="../contact/contact.HTML">Contact page</a>.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="general">
+            <button class="faq-q">What are your working hours? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Our outpatient clinics operate Saturday through Thursday, 8 AM to 10 PM. The Emergency Department and certain departments operate 24/7. Specific doctor schedules may vary — check the Find a Doctor page for individual availability.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="general">
+            <button class="faq-q">How do I register as a new patient? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>You can register online through our <a href="../register/register.html">Registration page</a>. Fill in your personal and contact information, create a secure password, and you'll have immediate access to book appointments, view records, and more.</p></div>
+          </div>
+
+          <div class="faq-item" data-cat="general">
+            <button class="faq-q">How do I reset my password? <span class="faq-arrow">▾</span></button>
+            <div class="faq-a"><p>Click "Forgot Password" on the login page and enter your registered email address. You'll receive a password reset link within a few minutes. If you don't see the email, check your spam folder or contact our support team.</p></div>
+          </div>
+
+        </div>
+        <p id="no-results" style="display:none; text-align:center; color:var(--text-secondary); padding:40px; font-size:1rem;">No questions found. Try a different search term.</p>
+
+        <!-- Still have questions? -->
+        <div class="still-questions">
+          <h3>Still have questions?</h3>
+          <p>Our support team is ready to help you. Reach out and we'll get back to you as soon as possible.</p>
+          <div class="sq-actions">
+            <a href="../contact/contact.HTML" class="btn btn-primary">📧 Contact Us</a>
+            <a href="../Chat with a Representative/Chat.html" class="btn btn-ghost-dark">💬 Live Chat</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">🏥 MediCare Plus</div>
+          <p>Your health is our first priority. Trusted healthcare since 2005.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <a href="../home page/home.html">Home</a>
+          <a href="../find doc page/doc.html">Find a Doctor</a>
+          <a href="../Appointment/appointment.html">Book Appointment</a>
+          <a href="../contact/contact.HTML">Contact Us</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <p>📞 123 (Emergency)</p>
+          <p>📧 info@medicare-plus.com</p>
+          <p>📍 Cairo, Egypt</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 MediCare Plus. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="faq.js"></script>
+  <script>
+    (function(){
+      var THEME_KEY='medicare-theme';
+      var THEMES=['blue','green','dark','purple'];
+      function applyTheme(t){
+        document.body.classList.remove.apply(document.body.classList,THEMES.map(function(x){return'theme-'+x;}));
+        document.body.classList.add('theme-'+t);
+        document.querySelectorAll('.theme-dot').forEach(function(d){d.classList.toggle('active',d.dataset.theme===t);});
+        localStorage.setItem(THEME_KEY,t);
+      }
+      document.querySelectorAll('.theme-dot').forEach(function(d){d.addEventListener('click',function(){applyTheme(d.dataset.theme);});});
+      applyTheme(localStorage.getItem(THEME_KEY)||'blue');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find a Doctor</title>
+
+<link rel="stylesheet" href="doc.css">
+
+<!-- Font Awesome Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../home page/IT.css" />
+</head>
+
+<body class="theme-blue">
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <span>📞 Emergency: 123</span>
+          <span>📧 info@medicare-plus.com</span>
+          <span>🕐 Sat–Thu: 8 AM – 10 PM</span>
+        </div>
+        <div class="topbar-right">
+          <div id="theme-switcher">
+            <label>Theme:</label>
+            <div class="theme-dot active" data-theme="blue"   title="Blue"></div>
+            <div class="theme-dot"        data-theme="green"  title="Green"></div>
+            <div class="theme-dot"        data-theme="dark"   title="Dark"></div>
+            <div class="theme-dot"        data-theme="purple" title="Purple"></div>
+          </div>
+          <a href="../blog/blog.html">Blog</a>
+          <a href="../careers/careers.html">Careers</a>
+          <a href="../faq/faq.html">FAQ</a>
+          <a href="../contact/contact.HTML">Contact Us</a>
+          <a href="../emergency/emergency.html">Emergency</a>
+          <a href="../Chat with a Representative/Chat.html">Chat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="../home page/home.html">
+        <div class="logo-icon">🏥</div>
+        <div>
+          <span class="logo-name">MediCare Plus</span>
+          <span class="logo-sub">Your Health, Our Priority</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="../home page/home.html">Home</a>
+        <a href="../find doc page/doc.html" class="active">Find a Doctor</a>
+        <a href="../Appointment/appointment.html">Book Appointment</a>
+        <a href="../telemedicine/telemedicine.html">Telemedicine</a>
+        <a href="../lab-tests/lab-tests.html">Lab Tests</a>
+        <a href="../Services/Services.html">Services</a>
+        <a href="../blog/blog.html">Blog</a>
+        <a href="../register/register.html">Register</a>
+        <a href="../records/records.html">Records</a>
+      </div>
+      <div class="nav-actions">
+        <span id="welcomeUser" style="color:white; display:none;"></span>
+        <a id="loginBtn" class="btn btn-ghost" href="../login page/login.html">Login</a>
+        <a id="registerBtn" class="btn btn-accent" href="../register/register.html">Register</a>
+        <button id="logoutBtn" class="btn btn-accent" style="display:none;">Logout</button>
+      </div>
+      <button id="menu-toggle" aria-label="Toggle Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div id="nav-mobile">
+      <a href="../home page/home.html">🏠 Home</a>
+      <a href="../find doc page/doc.html">🔍 Find a Doctor</a>
+      <a href="../Appointment/appointment.html">📅 Book Appointment</a>
+      <a href="../telemedicine/telemedicine.html">💻 Telemedicine</a>
+      <a href="../lab-tests/lab-tests.html">🧪 Lab Tests</a>
+      <a href="../Services/Services.html">🏥 Services</a>
+      <a href="../blog/blog.html">📰 Blog</a>
+      <a href="../contact/contact.HTML">📞 Contact Us</a>
+      <a href="../login page/login.html">🔐 Login</a>
+      <a href="../register/register.html">📝 Register</a>
+    </div>
+  </nav>
+
+
+<!-- Page Title -->
+
+<section class="header">
+<h1>Find a Doctor</h1>
+<p>Search and filter doctors by name or specialty</p>
+</section>
+
+<!-- Search Section -->
+
+<section class="search-section">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search doctor by name..."
+>
+
+<select id="specialtyFilter">
+
+<option value="all">All Specialties</option>
+<option value="Cardiology">Cardiology</option>
+<option value="Dermatology">Dermatology</option>
+<option value="Neurology">Neurology</option>
+<option value="Pediatrics">Pediatrics</option>
+
+</select>
+
+</section>
+
+<!-- Doctors Container -->
+
+<section id="doctorContainer" class="doctor-container">
+
+<!-- Cards created by JS -->
+
+</section>
+
+<script src="doc.js"></script>
+
+  <!-- Navbar JS (theme, mobile menu, login state) -->
+  <script>
+  (function() {
+    // Theme
+    const THEME_KEY = 'medicare-theme';
+    const THEMES = ['blue','green','dark','purple'];
+    function applyTheme(t) {
+      document.body.classList.remove(...THEMES.map(x => 'theme-' + x));
+      document.body.classList.add('theme-' + t);
+      document.querySelectorAll('.theme-dot').forEach(d => d.classList.toggle('active', d.dataset.theme === t));
+      localStorage.setItem(THEME_KEY, t);
+    }
+    document.querySelectorAll('.theme-dot').forEach(d => d.addEventListener('click', () => applyTheme(d.dataset.theme)));
+    applyTheme(localStorage.getItem(THEME_KEY) || 'blue');
+
+    // Mobile menu
+    const toggle = document.getElementById('menu-toggle');
+    const mob = document.getElementById('nav-mobile');
+    if (toggle && mob) {
+      toggle.addEventListener('click', () => { const o = mob.classList.toggle('open'); toggle.classList.toggle('open', o); document.body.style.overflow = o ? 'hidden' : ''; });
+      document.addEventListener('click', e => { if (!e.target.closest('#navbar') && mob.classList.contains('open')) { mob.classList.remove('open'); toggle.classList.remove('open'); document.body.style.overflow = ''; } });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') { mob.classList.remove('open'); toggle.classList.remove('open'); document.body.style.overflow = ''; } });
+      mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mob.classList.remove('open'); toggle.classList.remove('open'); document.body.style.overflow = ''; }));
+    }
+
+    // Navbar scroll shrink
+    const navbar = document.getElementById('navbar');
+    if (navbar) window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+    // Login state
+    const cu = localStorage.getItem('currentUser');
+    const wu = document.getElementById('welcomeUser');
+    const lb = document.getElementById('loginBtn');
+    const rb = document.getElementById('registerBtn');
+    const lo = document.getElementById('logoutBtn');
+    if (cu) {
+      if (wu) { wu.style.display = 'inline'; wu.textContent = '👋 Hello, ' + cu; }
+      if (lb) lb.style.display = 'none';
+      if (rb) rb.style.display = 'none';
+      if (lo) lo.style.display = 'inline-block';
+    }
+    if (lo) lo.addEventListener('click', () => { localStorage.removeItem('currentUser'); window.location.href = '../login page/login.html'; });
+  })();
+  </script>
+</body>
+</html>

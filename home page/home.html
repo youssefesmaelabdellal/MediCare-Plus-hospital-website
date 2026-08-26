@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare Plus — Your Health, Our Priority</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="IT.css" />
+  
+</head>
+
+<body class="theme-blue">
+
+  <!-- ===================================================
+       TOPBAR
+  =================================================== -->
+  <div id="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+
+        <div class="topbar-left">
+          <span>📞 Emergency: 123</span>
+          <span>📧 info@medicare-plus.com</span>
+          <span>🕐 Sat–Thu: 8 AM – 10 PM</span>
+        </div>
+
+        <div class="topbar-right">
+          <div id="theme-switcher">
+            <label>Theme:</label>
+            <div class="theme-dot active" data-theme="blue"   title="Blue"></div>
+            <div class="theme-dot"        data-theme="green"  title="Green"></div>
+            <div class="theme-dot"        data-theme="dark"   title="Dark"></div>
+            <div class="theme-dot"        data-theme="purple" title="Purple"></div>
+          </div>
+          <a href="../blog/blog.html">Blog</a>
+          <a href="../careers/careers.html">Careers</a>
+          <a href="../faq/faq.html">FAQ</a>
+          <a href="../contact/contact.HTML">Contact Us</a>
+          <a href="../emergency/emergency.html">Emergency</a>
+          <a href="../Chat with a Representative/Chat.html">Chat</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================
+       NAVBAR
+  =================================================== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+
+      <a class="logo" href="../home page/home.html">
+        <div class="logo-icon">🏥</div>
+        <div>
+          <span class="logo-name">MediCare Plus</span>
+          <span class="logo-sub">Your Health, Our Priority</span>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#home"        class="active">Home</a>
+        <a href="../find doc page/doc.html">Find a Doctor</a>
+        <a href="../Appointment/appointment.html">Book Appointment</a>
+        <a href="../calendar/calendar.html">Calendar</a>
+        <a href="../telemedicine/telemedicine.html">Telemedicine</a>
+        <a href="../lab-tests/lab-tests.html">Lab Tests</a>
+        <a href="../Services/Services.html">Services</a>
+        <a href="../blog/blog.html">Blog</a>
+        <a href="../register/register.html">Register</a>
+        <a href="../records/records.html">Records</a>
+        <a href="../records/prescriptions.html">Prescriptions</a>
+      </div>
+
+    <div class="nav-actions">
+
+  <span id="welcomeUser" style="color:white; display:none;"></span>
+
+  <a id="loginBtn" class="btn btn-ghost" href="../login page/login.html">Login</a>
+  <a id="adminBtn" class="btn btn-ghost" href="../admin/admin.html">Admin</a>
+  
+  <a id="registerBtn" class="btn btn-accent" href="../register/register.html">Register</a>
+
+  <button id="logoutBtn" class="btn btn-accent" style="display:none;">
+    Logout
+  </button>
+
+</div>
+
+      <button id="menu-toggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+
+    <div id="nav-mobile">
+      <a href="../home page/home.html">🏠 Home</a>
+      <a href="../find doc page/doc.html">🔍 Find a Doctor</a>
+      <a href="../Appointment/appointment.html">📅 Book Appointment</a>
+      <a href="../calendar/calendar.html">🗓 Appointment Calendar</a>
+      <a href="../telemedicine/telemedicine.html">💻 Telemedicine</a>
+      <a href="../lab-tests/lab-tests.html">🧪 Lab Tests</a>
+      <a href="../Services/Services.html">🏥 Services</a>
+      <a href="../blog/blog.html">📰 Blog</a>
+      <a href="../contact/contact.HTML">📞 Contact Us</a>
+      <a href="../login page/login.html">🔐 Login</a>
+      <a href="../register/register.html">📝 Register</a>
+    </div>
+  </nav>
+
+  <!-- ===================================================
+       HERO SECTION
+  =================================================== -->
+  <section id="home" class="hero">
+
+    <!-- Background hospital image with overlay -->
+    <div class="hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1600&q=80"
+        alt="Hospital Building"
+        id="hero-img"
+      />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-inner">
+
+      <!-- Left: text content -->
+      <div class="hero-content">
+        <div class="hero-badge">🏥 MediCare Plus — Integrated Healthcare</div>
+
+        <h1 class="hero-title">
+          Your Health Is<br>
+          Our <span class="hero-highlight">First Priority</span><br>
+          Always
+        </h1>
+
+        <p class="hero-text">
+          We provide the best healthcare services with the latest medical
+          technology and over 200 specialized doctors across 30+ specialties.
+        </p>
+
+        <div class="hero-btns">
+          <a href="../Appointment/appointment.html" class="btn btn-white">📅 Book Appointment</a>
+          <a href="../find doc page/doc.html" class="btn btn-glass">🔍 Find a Doctor</a>
+          <a href="../telemedicine/telemedicine.html" class="btn btn-glass">💻 Telemedicine</a>
+          <a href="../complaint/complaint.html" class="btn btn-glass">Review</a>
+        </div>
+
+        <!-- Quick Search -->
+        <div class="hero-search">
+          <h3>🔍 Quick Doctor Search</h3>
+          <div class="search-row">
+            <select id="search-specialty">
+              <option value="">Specialty</option>
+              <option>Internal Medicine</option>
+              <option>Pediatrics</option>
+              <option>Cardiology</option>
+              <option>Orthopedics</option>
+              <option>Dermatology</option>
+              <option>Ophthalmology</option>
+              <option>Dentistry</option>
+              <option>Gynecology</option>
+            </select>
+            <input type="text" id="search-name" placeholder="Doctor name..." />
+            <button class="btn btn-white btn-sm" id="btn-search">Search</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: floating stat cards -->
+      <div class="hero-cards">
+        <div class="hero-card float-1">
+          <div class="hcard-icon">📅</div>
+          <div>
+            <h4>Next Appointment</h4>
+            <p>Dr. Ahmed — Internal Medicine</p>
+            <p>Tomorrow, 10:30 AM</p>
+          </div>
+        </div>
+        <div class="hero-card float-2">
+          <div class="hcard-icon">💊</div>
+          <div>
+            <h4>Your Prescription</h4>
+            <p>3 medications waiting</p>
+            <p>Last updated: Today</p>
+          </div>
+        </div>
+        <div class="hero-card float-3">
+          <div class="hcard-icon">🧪</div>
+          <div>
+            <h4>Lab Results</h4>
+            <p>Complete Blood Count — Ready</p>
+            <p>Click to view</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Stats bar -->
+    <div class="hero-stats-bar">
+      <div class="container">
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-num" data-target="200">0</span><span class="stat-plus">+</span>
+            <span class="stat-lbl">Specialist Doctors</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num" data-target="50000">0</span><span class="stat-plus">+</span>
+            <span class="stat-lbl">Satisfied Patients</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num" data-target="30">0</span><span class="stat-plus">+</span>
+            <span class="stat-lbl">Medical Specialties</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num">24</span><span class="stat-plus">/7</span>
+            <span class="stat-lbl">Emergency Service</span>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num" data-target="20">0</span><span class="stat-plus">+</span>
+            <span class="stat-lbl">Years of Experience</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="home-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our Core Services</h2>
+        <p>Integrated care for every stage of your health journey.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><h3>Emergency Care</h3><p>24/7 emergency rooms with rapid triage and specialist response.</p></article>
+        <article class="service-card"><h3>Outpatient Clinics</h3><p>Daily consultations across cardiology, pediatrics, dermatology, and more.</p></article>
+        <article class="service-card"><h3>Diagnostics & Labs</h3><p>Fast and accurate lab testing with digital result tracking.</p></article>
+        <article class="service-card"><h3>Telemedicine</h3><p>Video consultations and follow-ups from home when needed.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section doctors-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Meet Our Doctors</h2>
+        <p>Experienced consultants focused on compassionate, evidence-based care.</p>
+      </div>
+      <div class="doctor-preview-grid">
+        <article class="doctor-preview-card"><h3>Dr. Ahmed Hassan</h3><p>Cardiology</p></article>
+        <article class="doctor-preview-card"><h3>Dr. Sara Mohamed</h3><p>Dermatology</p></article>
+        <article class="doctor-preview-card"><h3>Dr. Omar Ali</h3><p>Neurology</p></article>
+        <article class="doctor-preview-card"><h3>Dr. Nada Ibrahim</h3><p>Pediatrics</p></article>
+      </div>
+      <div class="section-cta">
+        <a class="btn btn-accent" href="../find doc page/doc.html">View All Doctors</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>MediCare Plus</h4>
+        <p>Advanced hospital services with patient-centered digital experiences.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="../Appointment/appointment.html">Book Appointment</a>
+        <a href="../calendar/calendar.html">Appointment Calendar</a>
+        <a href="../records/records.html">Patient Records</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="../Payment/Payment.html">Payment</a>
+        <a href="../Payment/insurance.html">Insurance Providers</a>
+        <a href="../Chat with a Representative/Chat.html">Chat with Representative</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="IT.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Profile</title>
+  <link rel="stylesheet" href="../home page/IT.css" />
+  <link rel="stylesheet" href="doctor-profile.css" />
+</head>
+<body class="theme-blue">
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="../home page/home.html"><div class="logo-icon">🏥</div><div><span class="logo-name">MediCare Plus</span><span class="logo-sub">Your Health, Our Priority</span></div></a>
+      <div class="nav-links">
+        <a href="doc.html" class="active">Doctors</a>
+        <a href="../Appointment/appointment.html">Book Appointment</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container profile-page">
+    <article id="profileCard" class="profile-card"></article>
+  </main>
+  <script src="doctor-profile.js"></script>
+  <script>
+    (function(){
+      var t=localStorage.getItem('medicare-theme')||'blue';
+      var themes=['blue','green','dark','purple'];
+      themes.forEach(function(x){document.body.classList.remove('theme-'+x);});
+      document.body.classList.add('theme-'+t);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prescription Management</title>
+  <link rel="stylesheet" href="../home page/IT.css" />
+  <link rel="stylesheet" href="prescriptions.css" />
+</head>
+<body class="theme-blue">
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="../home page/home.html"><div class="logo-icon">🏥</div><div><span class="logo-name">MediCare Plus</span><span class="logo-sub">Your Health, Our Priority</span></div></a>
+      <div class="nav-links">
+        <a href="../records/records.html">Records</a>
+        <a href="../records/prescriptions.html" class="active">Prescriptions</a>
+      </div>
+    </div>
+  </nav>
+  <main class="container prescriptions-page">
+    <h1>Prescription Management</h1>
+    <form id="prescriptionForm" class="card">
+      <input id="doctor" placeholder="Doctor Name" required />
+      <input id="date" type="date" required />
+      <textarea id="medicines" placeholder="Medicines (comma separated)" required></textarea>
+      <button type="submit" class="btn btn-accent">Add Prescription</button>
+    </form>
+    <div id="prescriptionsList" class="list"></div>
+  </main>
+  <script src="prescriptions.js"></script>
+  <script>
+    (function(){
+      var t=localStorage.getItem('medicare-theme')||'blue';
+      var themes=['blue','green','dark','purple'];
+      themes.forEach(function(x){document.body.classList.remove('theme-'+x);});
+      document.body.classList.add('theme-'+t);
+    })();
+  </script>
+</body>
+</html>

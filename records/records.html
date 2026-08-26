@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Records</title>
+<link rel="stylesheet" href="../home page/IT.css">
+<link rel="stylesheet" href="records.css">
+</head>
+<body class="theme-blue">
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="../home page/home.html"><div class="logo-icon">🏥</div><div><span class="logo-name">MediCare Plus</span><span class="logo-sub">Your Health, Our Priority</span></div></a>
+    <div class="nav-links">
+      <a href="../home page/home.html">Home</a>
+      <a href="../calendar/calendar.html">Calendar</a>
+      <a href="../Payment/Payment.html">Payment</a>
+      <a href="../records/records.html" class="active">Records</a>
+      <a href="../records/prescriptions.html">Prescriptions</a>
+    </div>
+  </div>
+</nav>
+<main class="container records-page">
+  <h1 id="welcomeUser">Patient Records</h1>
+  <h2>Your Appointments</h2>
+  <div id="recordsContainer" class="records"></div>
+  <div class="section-headline">
+    <h2>Your Prescriptions</h2>
+    <a href="../records/prescriptions.html" class="btn btn-accent">Manage Prescriptions</a>
+  </div>
+  <div id="prescriptionContainer" class="records"></div>
+</main>
+<script src="../home page/IT.js"></script>
+<script src="records.js"></script>
+  <script>
+    (function(){
+      var t=localStorage.getItem('medicare-theme')||'blue';
+      var themes=['blue','green','dark','purple'];
+      themes.forEach(function(x){document.body.classList.remove('theme-'+x);});
+      document.body.classList.add('theme-'+t);
+    })();
+  </script>
+</body>
+</html>

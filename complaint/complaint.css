@@ -1,0 +1,115 @@
+/* ===== COMPLAINT / REVIEW PAGE CSS ===== */
+
+body {
+  margin: 0;
+  font-family: 'Cairo', Arial, sans-serif;
+  background: linear-gradient(270deg, #6a0dad, #9b59b6, #4facfe);
+  background-size: 600% 600%;
+  animation: bgMove 10s ease infinite;
+  min-height: 100vh;
+}
+
+@keyframes bgMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.page-content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.home-btn {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: white;
+  text-decoration: none;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+.home-btn:hover { opacity: 1; text-decoration: underline; }
+
+h2, h3 {
+  color: white;
+  text-align: center;
+}
+
+/* Form card */
+.form-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 30px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input, select, textarea {
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-family: 'Cairo', Arial, sans-serif;
+  font-size: 0.95rem;
+  background: rgba(255,255,255,0.9);
+  color: #333;
+}
+
+textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+button[type="submit"] {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  color: #6a0dad;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+button[type="submit"]:hover {
+  background: #f0e6ff;
+  transform: translateY(-1px);
+}
+
+/* List */
+.list {
+  display: grid;
+  gap: 15px;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 18px 20px;
+  border-radius: 15px;
+  color: white;
+  transition: 0.3s;
+}
+
+.card:hover {
+  background: white;
+  color: #6a0dad;
+  transform: scale(1.02);
+}
+
+.card h4 { margin: 0 0 8px; font-size: 1.05rem; }
+.card p, .card small { margin: 4px 0; font-size: 0.9rem; }

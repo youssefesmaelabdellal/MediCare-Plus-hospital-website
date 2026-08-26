@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Calendar</title>
+<link rel="stylesheet" href="../home page/IT.css">
+<link rel="stylesheet" href="calender.css">
+<!-- FIX: Apply saved theme BEFORE render to prevent flash of wrong theme -->
+<script>
+  (function(){
+    var t = localStorage.getItem('medicare-theme') || 'blue';
+    var themes = ['blue','green','dark','purple'];
+    themes.forEach(function(x){ document.body && document.body.classList.remove('theme-'+x); });
+    /* Set class on <html> first, body class set again after body loads */
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+</head>
+<body class="theme-blue">
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" href="../home page/home.html"><div class="logo-icon">🏥</div><div><span class="logo-name">MediCare Plus</span><span class="logo-sub">Your Health, Our Priority</span></div></a>
+    <div class="nav-links">
+      <a href="../home page/home.html">Home</a>
+      <a href="../Appointment/appointment.html">Book Appointment</a>
+      <a href="../calendar/calendar.html" class="active">Calendar</a>
+    </div>
+  </div>
+</nav>
+<div class="container page-wrap">
+  <h2>Appointment Calendar</h2>
+  <div class="calendar">
+    <div class="header">
+      <button id="prev">←</button>
+      <h3 id="monthYear"></h3>
+      <button id="next">→</button>
+    </div>
+    <div class="days" id="days"></div>
+  </div>
+  <div class="slots" id="slots">
+    <h3>Select a Day</h3>
+  </div>
+</div>
+
+<script src="calendar.js"></script>
+  <!-- Theme restore: reads localStorage and sets body class immediately -->
+  <script>
+    (function(){
+      var THEME_KEY = 'medicare-theme';
+      var themes    = ['blue','green','dark','purple'];
+      var saved     = localStorage.getItem(THEME_KEY) || 'blue';
+      /* Remove all theme classes then add the saved one */
+      themes.forEach(function(x){ document.body.classList.remove('theme-'+x); });
+      document.body.classList.add('theme-' + saved);
+    })();
+  </script>
+</body>
+</html>

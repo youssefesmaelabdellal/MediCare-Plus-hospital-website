@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment</title>
+
+<link rel="stylesheet" href="Payment.css">
+</head>
+
+<body class="theme-blue">
+
+<div class="container">
+
+<h2>Complete Payment 💳</h2>
+<p class="insurance-note">Need coverage details? <a href="insurance.html">View Insurance Providers</a></p>
+
+<div id="bookingInfo"></div>
+
+<form id="paymentForm">
+
+<select id="method" required>
+<option value="">Select Payment Method</option>
+<option value="card">Credit Card</option>
+<option value="cash">Cash</option>
+<option value="insurance">Insurance</option>
+</select>
+
+<div id="cardFields">
+
+<input type="text" id="cardName" placeholder="Card Holder Name">
+<input type="text" id="cardNumber" placeholder="Card Number">
+<input type="text" id="expiry" placeholder="MM/YY">
+<input type="text" id="cvv" placeholder="CVV">
+
+</div>
+
+<button type="submit">Pay Now</button>
+
+<p id="message"></p>
+
+</form>
+
+</div>
+
+<script src="Payment.js"></script>
+
+  <script>
+    (function(){
+      var t=localStorage.getItem('medicare-theme')||'blue';
+      var themes=['blue','green','dark','purple'];
+      themes.forEach(function(x){document.body.classList.remove('theme-'+x);});
+      document.body.classList.add('theme-'+t);
+    })();
+  </script>
+</body>
+</html>

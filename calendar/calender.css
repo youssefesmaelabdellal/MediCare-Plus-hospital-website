@@ -1,0 +1,142 @@
+/* ============================================================
+   calender.css — Appointment Calendar Page
+   Fixes:
+   - Day numbers now visible on all themes (was same color as bg)
+   - Proper color contrast for all 4 themes
+   - Removed hardcoded colors, using CSS variables throughout
+============================================================ */
+
+/* ── Page layout ── */
+.page-wrap {
+  display: flex;
+  gap: 30px;
+  padding: 40px 20px;
+  align-items: flex-start;
+  flex-wrap: wrap; /* responsive */
+}
+
+/* ── Calendar card ── */
+.calendar {
+  width: 300px;
+  /* Use theme card color & text color from IT.css variables */
+  color: var(--text);
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* ── Month / Year header ── */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* Nav buttons (← →) */
+.header button {
+  background: var(--primary);      /* was primary-light → invisible text */
+  color: #fff;                     /* always white text on primary bg */
+  border: none;
+  padding: 7px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.header button:hover {
+  background: var(--primary-dark);
+}
+
+/* Month label */
+#monthYear {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);           /* theme-coloured month text */
+}
+
+/* ── Day grid ── */
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+/* Each day cell */
+.day {
+  padding: 9px 4px;
+  text-align: center;
+  border-radius: 8px;
+  cursor: pointer;
+  /* FIX: use primary-light bg + --text for number color so it's always readable */
+  background: var(--primary-light);
+  color: var(--text);              /* was missing → fell back to body color = invisible */
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.day:hover {
+  transform: scale(1.1);
+  background: var(--primary);
+  color: #fff;                     /* white number on primary bg */
+}
+
+/* Selected / active day */
+.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Today highlight */
+.today {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* ── Slots card ── */
+.slots {
+  width: 250px;
+  color: var(--text);
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.slots h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* Time slot item */
+.slot {
+  background: var(--primary-light);
+  color: var(--text);              /* readable on light bg */
+  padding: 10px 14px;
+  margin: 6px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+
+.slot:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: scale(1.04);
+}
+
+/* Booked slot state */
+.slot.booked {
+  background: var(--accent2, #4caf50);
+  color: #fff;
+  cursor: default;
+}

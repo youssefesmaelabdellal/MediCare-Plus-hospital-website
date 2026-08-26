@@ -1,0 +1,194 @@
+/* ============================================================
+   pass.css — Forgot Password Page
+   Matches login.css style + supports 4 themes
+============================================================ */
+
+/* ---- Theme Variables ---- */
+:root {
+  --grad-a: #6a0dad;
+  --grad-b: #9b59b6;
+  --grad-c: #4facfe;
+  --btn-color: #6a0dad;
+}
+
+body.theme-blue {
+  --grad-a: #6a0dad;
+  --grad-b: #9b59b6;
+  --grad-c: #4facfe;
+  --btn-color: #6a0dad;
+}
+
+body.theme-green {
+  --grad-a: #1b5e20;
+  --grad-b: #2e7d32;
+  --grad-c: #66bb6a;
+  --btn-color: #1b5e20;
+}
+
+body.theme-dark {
+  --grad-a: #0a1520;
+  --grad-b: #0d1b2a;
+  --grad-c: #0288d1;
+  --btn-color: #0288d1;
+}
+
+body.theme-purple {
+  --grad-a: #4a148c;
+  --grad-b: #6a1b9a;
+  --grad-c: #ab47bc;
+  --btn-color: #4a148c;
+}
+
+/* ---- Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(270deg, var(--grad-a), var(--grad-b), var(--grad-c));
+  background-size: 600% 600%;
+  animation: bgMove 10s ease infinite;
+}
+
+@keyframes bgMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---- Card Container ---- */
+.container {
+  width: 340px;
+  padding: 40px 35px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  transform: rotateY(0deg);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  animation: fadeIn 0.8s ease;
+}
+
+.container:hover {
+  transform: rotateY(6deg) scale(1.02);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Icon ---- */
+.lock-icon {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+/* ---- Heading ---- */
+h2 {
+  text-align: center;
+  color: white;
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+
+.subtitle {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+/* ---- Labels ---- */
+label {
+  display: block;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  margin: 14px 0 4px;
+}
+
+/* ---- Inputs ---- */
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 14px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+input:focus {
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(1.03);
+}
+
+/* ---- Button ---- */
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--btn-color);
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.25s, background 0.25s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #f0f0f0;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* ---- Message ---- */
+#msg {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 14px;
+  min-height: 20px;
+  font-weight: 500;
+}
+
+/* ---- Back Link ---- */
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
